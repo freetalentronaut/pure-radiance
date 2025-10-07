@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    PURE RADIANCE — Beauty & Wellness E‑commerce (single‑file index.html)
+
+    Owner: Pratibha Poddar · Email: agarwalprati9412@gmail.com · Phone/WhatsApp: +91 77069 95113
+    Brand: Pure Radiance · Location: Lucknow, Uttar Pradesh, India · Industry: Beauty & Wellness · Mode: E‑commerce
+
+    Theme: Soft ivory base with lavender & gold accents to mirror the logo
+    Fonts: Playfair Display (elegant headlines) + Inter (clean body)
+    Tech: TailwindCSS via CDN · Mobile‑first · Accessible · Animation helpers
+
+    Includes:
+      • Sections: Hero, About, Promise, Products (Hair & Skin), Wellness, Ingredients, Testimonials, FAQ, Newsletter, Contact
+      • Mid‑page Talentronaut promo + floating Talentronaut icon
+      • Company logo placeholder: companylogo.jpg (place next to this HTML)
+      • Subtle reveal/hover animations, shimmering CTA, floating back‑to‑top
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Pure Radiance — natural skincare, haircare & mindful wellness. Chemical‑free, cruelty‑free, crafted with love. Glow outside, heal within." />
+  <meta name="theme-color" content="#F9F4EC" />
+  <title>Pure Radiance — Glow Naturally. Live Mindfully.</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Playfair Display", "ui-serif", "Georgia", "serif"],
+            body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+          },
+          colors: {
+            ivory: "#FFF9F2",        // paper/section base
+            linen: "#F9F4EC",        // soft background
+            lilac: "#E9DAF9",        // very light lavender
+            lavender: "#CDA8F2",     // brand lavender
+            orchid: "#9C7BD1",       // deeper lavender
+            plum: "#4B2F73",         // text accent (deep purple)
+            gold: "#D6B370",         // soft gold accent
+            rose: "#D7A3B1",         // muted rose secondary
+            slate: "#7B6E83",        // muted copy
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(75,47,115,.12)",
+            glow: "0 12px 48px rgba(205,168,242,.35)",
+            gold: "0 12px 48px rgba(214,179,112,.35)",
+          },
+          backgroundImage: {
+            hero: "radial-gradient(60% 60% at 10% 10%, rgba(205,168,242,.25), rgba(0,0,0,0) 60%), radial-gradient(60% 60% at 90% 20%, rgba(214,179,112,.3), rgba(0,0,0,0) 60%)",
+            borderGrad: "linear-gradient(120deg, rgba(214,179,112,.95), rgba(205,168,242,.95))",
+            softGrad: "linear-gradient(180deg, #FFF9F2 0%, #F9F4EC 65%, #FFF9F2 100%)",
+          },
+          keyframes: {
+            fadeUp: { '0%': {opacity:0, transform:'translateY(14px)'}, '100%': {opacity:1, transform:'translateY(0)'} },
+            floaty: { '0%,100%': {transform:'translateY(0)'}, '50%': {transform:'translateY(-8px)'} },
+            shimmer: { '0%': {backgroundPosition:'200% 0'}, '100%': {backgroundPosition:'-200% 0'} },
+            fadeIn: { '0%': {opacity:0}, '100%': {opacity:1} },
+          },
+          animation: {
+            fadeUp: 'fadeUp .7s ease forwards',
+            floaty: 'floaty 6s ease-in-out infinite',
+            shimmer: 'shimmer 2.4s linear infinite',
+            fadeIn: 'fadeIn .8s ease forwards',
+          },
+          borderRadius: { card: '1.25rem' }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1;transform:translateY(0)}
+    .btn-shimmer{background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%}
+    .gradient-border{position:relative}
+    .gradient-border:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,rgba(214,179,112,.9),rgba(205,168,242,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+    .mask-fade{-webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.3));mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.3))}
+    .scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+  </style>
+</head>
+
+<body class="bg-softGrad text-plum font-body antialiased selection:bg-lilac/60 selection:text-plum">
+  <!-- Ambient orbs -->
+  <div class="pointer-events-none fixed -top-28 -left-28 h-96 w-96 rounded-full bg-lavender/30 blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-28 -right-28 h-[28rem] w-[28rem] rounded-full bg-gold/25 blur-3xl"></div>
+
+  <!-- Announcement bar -->
+  <div class="w-full bg-ivory/90 backdrop-blur border-b border-lavender/30 text-[12px] text-slate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-center gap-4">
+      <span>Chemical‑free · Cruelty‑free · 100% Natural</span>
+      <span class="hidden md:inline">•</span>
+      <span>Free shipping over ₹1,499</span>
+      <span class="hidden md:inline">•</span>
+      <span>Made with love in India</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-lavender/30 bg-linen/75 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-20 flex items-center gap-4">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3 group" aria-label="Pure Radiance Home">
+          <img src="companylogo.jpg" alt="Pure Radiance logo" class="h-12 w-12 rounded-lg object-cover border border-lavender/40 bg-ivory"/>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-semibold tracking-wide leading-none">Pure Radiance</p>
+            <p class="text-[11px] tracking-[.25em] uppercase text-slate">Glow Outside, Heal Within</p>
+          </div>
+        </a>
+
+        <!-- Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm ml-auto">
+          <a href="#home" class="hover:text-plum">Home</a>
+          <a href="#about" class="hover:text-plum">About</a>
+          <a href="#products" class="hover:text-plum">Products</a>
+          <a href="#wellness" class="hover:text-plum">Wellness</a>
+          <a href="#contact" class="hover:text-plum">Contact</a>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="ml-auto md:hidden p-2 rounded-full border border-lavender/40 hover:bg-ivory/70" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-lavender/30 bg-linen/95">
+      <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 gap-3 text-sm">
+        <a href="#home" class="py-2">Home</a>
+        <a href="#about" class="py-2">About</a>
+        <a href="#products" class="py-2">Products</a>
+        <a href="#wellness" class="py-2">Wellness</a>
+        <a href="#contact" class="py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-hero opacity-[.35]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <!-- Copy -->
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-lavender/50 bg-ivory/70 px-3 py-1 text-[11px] uppercase tracking-wider">🌸 Pure Radiance</span>
+          <h1 class="font-display text-4xl sm:text-5xl font-semibold leading-tight mt-4">
+            Glow Naturally. <span class="text-gold">Live Mindfully.</span>
+          </h1>
+          <p class="mt-4 text-slate max-w-xl text-[15px]">Our handcrafted skincare and haircare are made with pure, chemical‑free ingredients to bring out your natural glow. Each product is designed not only to enhance your outer radiance but also to nurture calm, balance and self‑care within.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#products" class="relative inline-flex items-center gap-2 rounded-full bg-plum text-ivory px-6 py-3 shadow-soft hover:shadow-glow transition">
+              Shop Essentials
+              <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+            </a>
+            <a href="#about" class="inline-flex items-center gap-2 rounded-full border border-plum/20 bg-ivory/70 px-6 py-3 hover:bg-ivory">Our Story <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></a>
+          </div>
+          <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px] text-plum/80">
+            <div class="rounded-xl border border-lavender/40 bg-ivory/70 p-3 text-center">Chemical‑free</div>
+            <div class="rounded-xl border border-lavender/40 bg-ivory/70 p-3 text-center">Cruelty‑free</div>
+            <div class="rounded-xl border border-lavender/40 bg-ivory/70 p-3 text-center">100% Natural</div>
+            <div class="rounded-xl border border-lavender/40 bg-ivory/70 p-3 text-center">Mindfully Made</div>
+          </div>
+        </div>
+
+        <!-- Imagery -->
+        <div class="relative h-[420px] sm:h-[520px] reveal">
+          <div class="absolute inset-0 rounded-3xl overflow-hidden shadow-glow">
+            <img src="skin.webp" alt="Natural skincare flatlay" class="h-full w-full object-cover"/>
+            <div class="absolute inset-0 mask-fade"></div>
+          </div>
+          <div class="absolute -bottom-6 left-6 right-6 bg-ivory/85 backdrop-blur rounded-2xl border border-lavender/40 p-4 flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600&auto=format&fit=crop" alt="Flower detail" class="h-14 w-14 rounded-xl object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Handcrafted in small batches</p>
+              <p class="text-xs text-slate">Freshness & purity in every jar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <h2 class="font-display text-3xl font-semibold">Our Story</h2>
+          <p class="mt-4 text-slate">Pure Radiance is a holistic wellness & beauty brand dedicated to natural skincare, haircare and mindful living. Founded by <strong>Pratibha Poddar</strong>, our mission is to help you reconnect with your natural essence through simple, effective and eco‑conscious self‑care.</p>
+          <p class="mt-4 text-slate">We believe beauty is not about covering up — it’s about revealing your natural glow through gentle plant‑based care and a peaceful mind. Each formulation combines ancient wisdom with modern needs to nourish skin, hair and soul.</p>
+          <div class="mt-6 flex flex-wrap gap-3 text-sm">
+            <span class="rounded-full border border-lavender/40 bg-ivory px-4 py-2">Lucknow · India</span>
+            <span class="rounded-full border border-lavender/40 bg-ivory px-4 py-2">E‑commerce</span>
+            <span class="rounded-full border border-lavender/40 bg-ivory px-4 py-2">Holistic Wellness</span>
+          </div>
+        </div>
+        <div class="reveal relative h-[420px] sm:h-[520px]">
+          <div class="absolute inset-0 rounded-3xl overflow-hidden shadow-soft">
+            <img src="spa.jpg" alt="Calm spa scene" class="h-full w-full object-cover"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-linen/80 to-transparent"></div>
+          </div>
+          <div class="absolute -bottom-6 left-6 right-6 bg-ivory/85 backdrop-blur rounded-2xl border border-lavender/40 p-4 flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=500&auto=format&fit=crop" alt="Hands with flowers" class="h-16 w-16 rounded-xl object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Soulful • Sustainable • Safe</p>
+              <p class="text-xs text-slate">Crafted with mindfulness & care</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE / BADGES -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-12 md:pb-20">
+      <div class="rounded-card gradient-border p-[1px] reveal">
+        <div class="rounded-card bg-ivory p-6 sm:p-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+          <div class="p-3 rounded-xl border border-lavender/30 bg-lilac/30"><p class="font-display text-xl">🌿</p><p class="text-sm mt-1">Natural Ingredients</p></div>
+          <div class="p-3 rounded-xl border border-lavender/30 bg-lilac/30"><p class="font-display text-xl">💧</p><p class="text-sm mt-1">No Harsh Chemicals</p></div>
+          <div class="p-3 rounded-xl border border-lavender/30 bg-lilac/30"><p class="font-display text-xl">🐰</p><p class="text-sm mt-1">Cruelty‑Free</p></div>
+          <div class="p-3 rounded-xl border border-lavender/30 bg-lilac/30"><p class="font-display text-xl">✨</p><p class="text-sm mt-1">Soulfully Crafted</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-3xl font-semibold">Our Products</h2>
+          <p class="mt-3 text-slate max-w-2xl">Every product is handmade in small batches to ensure freshness and purity.</p>
+        </div>
+        <a href="#" class="hidden sm:inline-flex items-center gap-2 text-sm hover:underline underline-offset-8 decoration-plum/40">View all</a>
+      </div>
+
+      <!-- Haircare / Skincare tabs (static anchors) -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- HAIR CARE -->
+        <div class="space-y-4 reveal">
+          <h3 class="font-display text-2xl font-semibold">Hair Care</h3>
+          <article class="group rounded-card overflow-hidden border border-lavender/40 bg-ivory shadow-soft">
+            <div class="relative">
+              <img src="serum.jpg" alt="Hair serum" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+              <span class="absolute top-3 left-3 text-[10px] bg-lavender text-plum px-2 py-1 rounded-full">New</span>
+              <button class="absolute top-3 right-3 p-2 rounded-full bg-white/70 border border-lavender/40 shadow-soft hover:bg-white transition" aria-label="Wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="#D47B7B"><path d="M12 21s-8-4.434-8-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.566-8 10-8 10Z"/></svg>
+              </button>
+            </div>
+            <div class="p-5">
+              <h4 class="font-display text-lg font-semibold">Pure Radiance Hair Serum</h4>
+              <p class="mt-1 text-sm text-slate">A nourishing blend that strengthens roots, promotes regrowth and adds silky shine while reducing dandruff.</p>
+              <p class="mt-2 text-xs text-slate">Key Ingredients: Argan Oil, Almond Oil, Vitamin E</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="font-semibold">₹699</span>
+                <button class="px-4 py-2 rounded-full border border-plum/20 hover:border-plum/40 transition hover:shadow-soft">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="group rounded-card overflow-hidden border border-lavender/40 bg-ivory shadow-soft">
+            <div class="relative">
+              <img src="serum.jpg" alt="Beard serum" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+            </div>
+            <div class="p-5">
+              <h4 class="font-display text-lg font-semibold">Pure Radiance Beard Serum</h4>
+              <p class="mt-1 text-sm text-slate">Enriched with Argan and Almond Oils to soften beard hair, encourage healthy growth and give a natural sheen.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="font-semibold">₹599</span>
+                <button class="px-4 py-2 rounded-full border border-plum/20 hover:border-plum/40 transition hover:shadow-soft">Add</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- SKINCARE -->
+        <div class="space-y-4 reveal">
+          <h3 class="font-display text-2xl font-semibold">Skincare</h3>
+          <article class="group rounded-card overflow-hidden border border-lavender/40 bg-ivory shadow-soft">
+            <div class="relative">
+              <img src="skincare.jpg" alt="Face ubtan" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+              <span class="absolute top-3 left-3 text-[10px] bg-ivory/90 text-plum px-2 py-1 rounded-full border border-lavender/40">Bestseller</span>
+            </div>
+            <div class="p-5">
+              <h4 class="font-display text-lg font-semibold">Pure Radiance Face Ubtan</h4>
+              <p class="mt-1 text-sm text-slate">Revive your skin with a herbal ubtan that brightens, exfoliates and detoxifies using ancient Ayurvedic secrets.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="font-semibold">₹499</span>
+                <button class="px-4 py-2 rounded-full border border-plum/20 hover:border-plum/40 transition hover:shadow-soft">Add</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="group rounded-card overflow-hidden border border-lavender/40 bg-ivory shadow-soft">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1400&auto=format&fit=crop" alt="Herbal body scrub" class="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-105"/>
+            </div>
+            <div class="p-5">
+              <h4 class="font-display text-lg font-semibold">Pure Radiance Herbal Body Scrub</h4>
+              <p class="mt-1 text-sm text-slate">Oat powder, brown sugar, coffee and rose petals — gently polishes your skin leaving it soft, smooth and radiant.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="font-semibold">₹549</span>
+                <button class="px-4 py-2 rounded-full border border-plum/20 hover:border-plum/40 transition hover:shadow-soft">Add</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+
+  <!-- WELLNESS / MINDFUL LIVING -->
+  <section id="wellness" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <h2 class="font-display text-3xl font-semibold">Mindfulness & Mental Wellness</h2>
+          <p class="mt-4 text-slate">Pure Radiance is also a space for mental wellness and stress management. We blend psychological tools and spirituality to help you live with balance, peace and inner radiance.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-lavender"></span>Breathwork & mindful routines</li>
+            <li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-lavender"></span>Mini journaling prompts for calm</li>
+            <li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-lavender"></span>Gentle rituals for better sleep</li>
+          </ul>
+          <a href="#newsletter" class="mt-6 inline-flex items-center gap-2 rounded-full border border-plum/20 bg-ivory px-6 py-3 hover:bg-white">Get weekly tips</a>
+        </div>
+        <div class="reveal relative h-[420px] sm:h-[520px]">
+          <div class="absolute inset-0 rounded-3xl overflow-hidden shadow-soft">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" alt="Meditation" class="h-full w-full object-cover"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-linen/80 to-transparent"></div>
+          </div>
+          <div class="absolute -bottom-6 left-6 right-6 bg-ivory/85 backdrop-blur rounded-2xl border border-lavender/40 p-4 flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1520975682031-c1bcb8b6e9b7?q=80&w=500&auto=format&fit=crop" alt="Herbal tea" class="h-16 w-16 rounded-xl object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Balance, peace & inner radiance</p>
+              <p class="text-xs text-slate">Simple practices to reset your day</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGREDIENTS HIGHLIGHT -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl font-semibold">Ingredients that love you back</h2>
+        <p class="mt-3 text-slate">Thoughtfully chosen, plant‑powered and skin‑kind.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="reveal rounded-card border border-lavender/40 bg-ivory p-5 shadow-soft text-center">
+          <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?q=80&w=800&auto=format&fit=crop" alt="Argan" class="h-28 w-full object-cover rounded-xl mb-3"/>
+          <p class="font-semibold">Argan Oil</p>
+          <p class="text-xs text-slate">Nourishes & softens</p>
+        </div>
+        <div class="reveal rounded-card border border-lavender/40 bg-ivory p-5 shadow-soft text-center">
+          <img src="almond.jpeg" alt="Almond" class="h-28 w-full object-cover rounded-xl mb-3"/>
+          <p class="font-semibold">Almond Oil</p>
+          <p class="text-xs text-slate">Strengthens & shines</p>
+        </div>
+        <div class="reveal rounded-card border border-lavender/40 bg-ivory p-5 shadow-soft text-center">
+          <img src="almond.jpeg" alt="Oats" class="h-28 w-full object-cover rounded-xl mb-3"/>
+          <p class="font-semibold">Oat Powder</p>
+          <p class="text-xs text-slate">Soothes & polishes</p>
+        </div>
+        <div class="reveal rounded-card border border-lavender/40 bg-ivory p-5 shadow-soft text-center">
+          <img src="rose.jpg" alt="Rose" class="h-28 w-full object-cover rounded-xl mb-3"/>
+          <p class="font-semibold">Rose Petals</p>
+          <p class="text-xs text-slate">Calms & refreshes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl font-semibold">Loved by our community</h2>
+        <p class="mt-3 text-slate">Real words from recent customers across India.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="reveal rounded-card border border-lavender/40 bg-ivory p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1530268729831-4b0b9e170218?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Aisha</p>
+              <p class="text-xs text-slate">Jaipur</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-slate">“The ubtan is my favourite weekend ritual. Skin feels bright and calm!”</blockquote>
+        </figure>
+        <figure class="reveal rounded-card border border-lavender/40 bg-ivory p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Rohan</p>
+              <p class="text-xs text-slate">Delhi</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-slate">“Hair serum tames frizz without heaviness. Smells soothing too.”</blockquote>
+        </figure>
+        <figure class="reveal rounded-card border border-lavender/40 bg-ivory p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Nidhi</p>
+              <p class="text-xs text-slate">Lucknow</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-slate">“Body scrub is gentle yet effective. Leaves skin soft and glowing.”</blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <h2 class="font-display text-3xl font-semibold text-center">FAQs</h2>
+      <div class="mt-8 space-y-4">
+        <details class="reveal rounded-2xl border border-lavender/40 bg-ivory p-5 shadow-soft">
+          <summary class="cursor-pointer font-semibold">Are your products safe for sensitive skin?</summary>
+          <p class="mt-2 text-slate text-sm">Yes. Our formulas avoid harsh chemicals and use gentle, plant‑based ingredients. Patch‑test first if you’re highly sensitive.</p>
+        </details>
+        <details class="reveal rounded-2xl border border-lavender/40 bg-ivory p-5 shadow-soft">
+          <summary class="cursor-pointer font-semibold">Do you ship pan‑India?</summary>
+          <p class="mt-2 text-slate text-sm">We ship across India. Orders above ₹1,499 get free shipping.</p>
+        </details>
+        <details class="reveal rounded-2xl border border-lavender/40 bg-ivory p-5 shadow-soft">
+          <summary class="cursor-pointer font-semibold">Are your products vegan?</summary>
+          <p class="mt-2 text-slate text-sm">Most of our products are vegan; check individual labels for clarity. All are cruelty‑free.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter" class="relative">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center rounded-card gradient-border p-[1px] reveal">
+      <div class="rounded-card bg-ivory p-8">
+        <h3 class="font-display text-2xl font-semibold">Join the Pure Radiance list</h3>
+        <p class="mt-3 text-slate">New drops, rituals and mindful notes — straight to your inbox.</p>
+        <form class="mt-6 mx-auto max-w-md flex items-center gap-3">
+          <label for="email" class="sr-only">Email</label>
+          <input id="email" type="email" required placeholder="you@example.com" class="w-full rounded-full border border-lavender/40 bg-linen px-4 py-3 focus:outline-none focus:ring-2 focus:ring-lavender/40"/>
+          <button type="submit" class="relative rounded-full bg-plum text-ivory px-6 py-3 hover:shadow-glow transition">Subscribe <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button>
+        </form>
+        <p class="mt-3 text-xs text-slate">Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Info cards & map -->
+        <aside class="space-y-4 order-1 lg:order-none">
+          <a href="mailto:agarwalprati9412@gmail.com" class="flex items-start gap-3 rounded-2xl border border-lavender/40 bg-lilac/30 p-4 hover:bg-ivory transition">
+            <span class="p-2 rounded-full bg-ivory border border-lavender/40"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg></span>
+            <div><p class="font-semibold">Email</p><p class="text-sm text-slate">agarwalprati9412@gmail.com</p></div>
+          </a>
+          <a href="https://wa.me/917706995113" target="_blank" rel="noopener" class="flex items-start gap-3 rounded-2xl border border-lavender/40 bg-lilac/30 p-4 hover:bg-ivory transition">
+            <span class="p-2 rounded-full bg-ivory border border-lavender/40"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.938 13.094L3 21l4.969-1.062A9 9 0 1 0 12 3Z"/></svg></span>
+            <div><p class="font-semibold">WhatsApp</p><p class="text-sm text-slate">+91 77069 95113</p></div>
+          </a>
+          <div class="rounded-2xl border border-lavender/40 bg-lilac/30 p-4"><div class="flex items-start gap-3"><span class="p-2 rounded-full bg-ivory border border-lavender/40"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8l8-5 8 5v8l-8 5-8-5Z"/><path d="M12 22V8"/></svg></span><div><p class="font-semibold">Brand</p><p class="text-sm text-slate">Pure Radiance — Beauty & Wellness</p></div></div></div>
+          <div class="rounded-2xl border border-lavender/40 bg-lilac/30 p-4"><div class="flex items-start gap-3"><span class="p-2 rounded-full bg-ivory border border-lavender/40"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3h18v14H3z"/><path d="M8 21h8"/></svg></span><div><p class="font-semibold">Location</p><p class="text-sm text-slate">Lucknow, Uttar Pradesh, India</p></div></div></div>
+          <div class="rounded-2xl overflow-hidden border border-lavender/40 bg-ivory shadow-soft">
+            <div class="w-full aspect-[4/3] md:aspect-[16/9]">
+              <img src="lucknow.jpeg" alt="Lucknow city" class="h-full w-full object-cover"/>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Form -->
+        <div class="lg:col-span-2 order-2 lg:order-none">
+          <div class="rounded-2xl border border-lavender/40 bg-ivory p-6 sm:p-8 shadow-soft">
+            <h4 class="font-display text-2xl font-semibold">Send us a message</h4>
+            <p class="mt-2 text-slate">Tell us a little about what you’re looking for.</p>
+            <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="text-xs text-slate" for="name">Name</label><input id="name" type="text" placeholder="Your name" class="mt-1 w-full rounded-xl border border-lavender/40 bg-linen px-4 py-3 focus:outline-none focus:ring-2 focus:ring-lavender/40"/></div>
+              <div><label class="text-xs text-slate" for="phone">Phone</label><input id="phone" type="tel" placeholder="Your phone" class="mt-1 w-full rounded-xl border border-lavender/40 bg-linen px-4 py-3 focus:outline-none focus:ring-2 focus:ring-lavender/40"/></div>
+              <div class="md:col-span-2"><label class="text-xs text-slate" for="email2">Email</label><input id="email2" type="email" placeholder="you@example.com" class="mt-1 w-full rounded-xl border border-lavender/40 bg-linen px-4 py-3 focus:outline-none focus:ring-2 focus:ring-lavender/40"/></div>
+              <div class="md:col-span-2"><label class="text-xs text-slate" for="message">Message</label><textarea id="message" placeholder="Tell us about your query" class="mt-1 w-full rounded-xl border border-lavender/40 bg-linen px-4 py-3 min-h-[140px] focus:outline-none focus:ring-2 focus:ring-lavender/40"></textarea></div>
+              <div class="md:col-span-2 flex items-center justify-between gap-3"><p class="text-xs text-slate">By submitting, you agree to be contacted by Pure Radiance.</p><button type="submit" class="relative rounded-full bg-plum text-ivory px-6 py-3 hover:shadow-gold transition">Send enquiry <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative border-t border-lavender/30 bg-linen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div>
+          <a href="#" class="inline-flex items-center gap-3">
+            <img src="companylogo.jpg" alt="Pure Radiance logo" class="h-10 w-10 rounded-lg object-cover border border-lavender/40"/>
+            <span class="font-display text-xl font-semibold">Pure Radiance</span>
+          </a>
+          <p class="mt-3 text-sm text-slate">Natural skincare, haircare & mindful living — crafted with love to help you glow outside and heal within.</p>
+          <div class="mt-4 flex items-center gap-3 text-sm">
+            <a href="#" class="rounded-full border border-lavender/40 px-3 py-2 hover:bg-ivory">Instagram</a>
+            <a href="#" class="rounded-full border border-lavender/40 px-3 py-2 hover:bg-ivory">Pinterest</a>
+            <a href="#" class="rounded-full border border-lavender/40 px-3 py-2 hover:bg-ivory">Facebook</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-semibold">Shop</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#products" class="hover:underline">Hair Care</a></li>
+            <li><a href="#products" class="hover:underline">Skincare</a></li>
+            <li><a href="#products" class="hover:underline">All Products</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Help</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#contact" class="hover:underline">Shipping & Returns</a></li>
+            <li><a href="#contact" class="hover:underline">Ingredients</a></li>
+            <li><a href="#contact" class="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold">Newsletter</h4>
+          <form class="mt-3 flex items-center gap-3">
+            <label for="email3" class="sr-only">Email</label>
+            <input id="email3" type="email" placeholder="you@example.com" class="w-full rounded-full border border-lavender/40 bg-linen px-4 py-3 focus:outline-none focus:ring-2 focus:ring-lavender/40"/>
+            <button class="relative rounded-full bg-plum text-ivory px-4 py-3 hover:shadow-glow transition">Join <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span></button>
+          </form>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate">
+        <p>© <span id="year"></span> Pure Radiance. All rights reserved.</p>
+        <p>Designed by <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" class="underline decoration-plum/40 underline-offset-4 hover:text-plum">Talentronaut Technologies</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Talentronaut icon -->
+  <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" title="Talentronaut" class="fixed bottom-40 right-6 z-40 h-12 w-12 rounded-full border border-lavender/40 bg-ivory/90 backdrop-blur shadow-soft hover:shadow-gold transition flex items-center justify-center animate-floaty">
+    <img src="logo.jpg" alt="Talentronaut" class="h-7 w-7"/>
+    <span class="sr-only">Open Talentronaut website</span>
+  </a>
+
+
+  <!-- Back to top button -->
+  <button id="backToTop" aria-label="Back to top" class="fixed bottom-28 right-6 z-40 h-11 w-11 rounded-full border border-lavender/40 bg-ivory/90 backdrop-blur shadow-soft hover:shadow-gold transition flex items-center justify-center hidden">↑</button>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Back to top visibility
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) backToTop.classList.remove('hidden');
+      else backToTop.classList.add('hidden');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
